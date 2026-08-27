@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ikrom Walidaini - Jasa Pembuatan Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Efek Kaca Cair */
+        .glass {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* ✨ EFEK HOVER KEREN */
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3),
+                        0 0 30px rgba(167, 139, 250, 0.4);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-card:hover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 0.6s ease;
+        }
+
+        @keyframes shine {
+            0% { left: -50%; }
+            100% { left: 150%; }
+        }
+
+        /* ✨ TEKS DINAMIS BERKILAU & BERJALAN */
+        .text-glow {
+            background: linear-gradient(90deg, #fff, #f0abfc, #a5f3fc, #fef08a, #fff);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 3s linear infinite;
+        }
+
+        @keyframes glow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+
+        .text-fade {
+            animation: fadeInUp 1s ease forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .price-bounce {
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Navigasi */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 30px;
+            margin: 15px;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 900;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Konten */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 20px 40px;
+        }
+
+        section {
+            margin-bottom: 80px;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Tombol */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
+            background-size: 200% 200%;
+            color: white;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Grid */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .glass-card:hover .service-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #f0abfc;
+        }
+
+        /* Harga BARU: 50rb - 99rb */
+        .price-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: 900;
+            color: #fef08a;
+            margin-bottom: 20px;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .price-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: padding-left 0.3s ease;
+        }
+
+        .price-card li:hover {
+            padding-left: 10px;
+            color: #fef08a;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #a5f3fc;
+            box-shadow: 0 0 20px rgba(165, 243, 252, 0.4);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #fef08a;
+            text-decoration: underline;
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 20px;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            section { padding: 25px; }
+            .nav-links { gap: 5px; }
+            .nav-links a { padding: 6px 10px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigasi -->
+    <nav class="glass">
+        <div class="nav-content">
+            <div class="logo text-glow">Ikrom Walidaini</div>
+            <div class="nav-links">
+                <a href="#beranda">Beranda</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#layanan">Layanan</a>
+                <a href="#portofolio">Portofolio</a>
+                <a href="#harga">Harga</a>
+                <a href="#blog">Blog</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Beranda -->
+        <section id="beranda" class="glass">
+            <h1 class="text-glow text-fade">Selamat Datang di<br>Ikrom Walidaini</h1>
+            <p class="subtitle text-fade" style="animation-delay: 0.2s;">Saya menyediakan jasa pembuatan website profesional — tampilan modern, efek kaca cair, teks berkilau, dan harga TERJANGKAU! Dikerjakan sendiri, jujur, amanah.</p>
+            <div class="btn-group text-fade" style="animation-delay: 0.4s;">
+                <a href="#kontak" class="btn btn-primary">📞 Hubungi Kami</a>
+                <a href="#harga" class="btn btn-secondary">💰 Lihat Harga</a>
+            </div>
+        </section>
+
+        <!-- Tentang Kami -->
+        <section id="tentang" class="glass">
+            <h2 class="text-glow">👤 Tentang Kami</h2>
+            <div class="grid-2">
+                <div class="glass-card">
+                    <h3>Latar Belakang</h3>
+                    <p>Saya Ikrom Walidaini — pejuang dari bawah yang tekun belajar teknologi. Dari keterbatasan muncul tekad untuk membantu semua orang punya website profesional tanpa biaya mahal.</p>
+                </div>
+                <div class="glass-card">
+                    <h3>Visi & Misi</h3>
+                    <p><strong>Visi:</strong> Website berkualitas untuk semua, harga terjangkau.<br><strong>Misi:</strong> Kerjakan sendiri, jujur, amanah, revisi sampai kamu puas!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Layanan -->
+        <section id="layanan" class="glass">
+            <h2 class="text-glow">🛠️ Layanan Kami</h2>
+            <div class="grid-3">
+                <div class="glass-card service-card">
+                    <div class="service-icon">🏢</div>
+                    <h3>Website Bisnis</h3>
+                    <p>Profil usaha, tampilan kaca cair, info lengkap — bikin klien percaya!</p>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">🛒</div>
+                    <h3>Website Toko</h3>
+                    <p>Daftar produk, pesanan lewat WA, pembayaran QRIS — siap jualan!</p>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Portofolio</h3>
+                    <p>Tampilkan karya & hasil proyek — bikin orang kagum!</p>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">💻</div>
+                    <h3>Web Dinamis</h3>
+                    <p>Fitur khusus, animasi, efek interaktif sesuai kebutuhanmu.</p>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Optimasi SEO</h3>
+                    <p>Mudah ditemukan di Google — orang gampang nemu websitemu!</p>
+                </div>
+                <div class="glass-card service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Desain Responsif</h3>
+                    <p>Pas di HP, tablet, komputer — semua tampil rapi!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portofolio -->
+        <section id="portofolio" class="glass">
+            <h2 class="text-glow">📂 Portofolio</h2>
+            <p class="subtitle">Beberapa hasil karya saya — semua dibuat dengan hati ❤️</p>
+            <div class="grid-3">
+                <div class="glass-card">
+                    <h3>🍱 Nasi Bakar & Ayam Bakar</h3>
+                    <p>Website jualan makanan + pesanan WA + QRIS — siap berbisnis!</p>
+                </div>
+                <div class="glass-card">
+                    <h3>🏠 Ruang Karya — Interior</h3>
+                    <p>Galeri foto hasil karya, tampilan kaca cair — terlihat profesional!</p>
+                </div>
+                <div class="glass-card">
+                    <h3>🌐 Jasa Website</h3>
+                    <p>Landing page jasa + harga + kontak — langsung dapat pesanan!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Harga BARU: 50rb - 99rb -->
+        <section id="harga" class="glass">
+            <h2 class="text-glow">💰 Paket Harga Spesial</h2>
+            <p class="subtitle">Semua paket sudah termasuk revisi & dukungan — dikerjakan sendiri oleh Ikrom Walidaini!</p>
+            <div class="grid-3">
+                <div class="glass-card price-card">
+                    <h3>📌 Paket Sederhana</h3>
+                    <div class="price price-bounce">Rp 50.000</div>
+                    <ul>
+                        <li>✅ Halaman Beranda</li>
+                        <li>✅ Halaman Kontak</li>
+                        <li>✅ Desain Responsif</li>
+                        <li>✅ Revisi 2x</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width:100%;">Pilih Paket</button>
+                </div>
+                <div class="glass-card price-card" style="border: 2px solid #fef08a; transform: scale(1.05);">
+                    <h3>🚀 Paket Lengkap</h3>
+                    <div class="price price-bounce">Rp 75.000</div>
+                    <ul>
+                        <li>✅ Semua Paket Sederhana</li>
+                        <li>✅ Halaman Layanan & Portofolio</li>
+                        <li>✅ Tombol Pesanan WhatsApp</li>
+                        <li>✅ Revisi sampai puas</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width:100%;">Pilih Paket</button>
+                </div>
+                <div class="glass-card price-card">
+                    <h3>⭐ Paket Premium</h3>
+                    <div class="price price-bounce">Rp 99.000</div>
+                    <ul>
+                        <li>✅ Semua Paket Lengkap</li>
+                        <li>✅ Galeri Foto Produk/Karya</li>
+                        <li>✅ Efek Kaca Cair & Animasi</li>
+                        <li>✅ Dukungan 1 Bulan</li>
+                    </ul>
+                    <button class="btn btn-primary" style="width:100%;">Pilih Paket</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog -->
+        <section id="blog" class="glass">
+            <h2 class="text-glow">📝 Artikel & Tips</h2>
+            <div class="grid-3">
+                <div class="glass-card">
+                    <h3>🔍 5 Cara Website Mudah Ditemukan Google</h3>
+                    <p>Optimalkan judul, deskripsi, dan konten agar pelanggan gampang nemu websitemu...</p>
+                </div>
+                <div class="glass-card">
+                    <h3>📱 Mengapa Harus Tampilan Mobile-First?</h3>
+                    <p>90% orang buka HP dulu — pastikan websitemu nyaman dilihat di layar kecil...</p>
+                </div>
+                <div class="glass-card">
+                    <h3>🎨 Tren Desain 2026: Kaca Cair</h3>
+                    <p>Efek transparan, blur, dan gradasi lembut — bikin websitemu terlihat mewah & modern...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak -->
+        <section id="kontak" class="glass">
+            <h2 class="text-glow">📞 Hubungi Kami</h2>
+            <div class="grid-2">
+                <div>
+                    <div class="glass-card" style="height:100%;">
+                        <h3>📤 Kirim Pesan</h3>
+                        <form>
+                            <div class="form-group">
+                                <label>Nama Lengkap</label>
+                                <input type="text" placeholder="Tulis nama kamu...">
+                            </div>
+                            <div class="form-group">
+                                <label>WhatsApp / Email</label>
+                                <input type="text" placeholder="Nomor WA atau email...">
+                            </div>
+                            <div class="form-group">
+                                <label>Ceritakan Kebutuhanmu</label>
+                                <textarea rows="5" placeholder="Website seperti apa yang kamu inginkan..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">✉️ Kirim Pesan</button>
+                        </form>
+                    </div>
+                </div>
+                <div>
+                    <div class="glass-card" style="height:100%;">
+                        <h3>📍 Kontak Langsung</h3>
+                        <p style="margin: 20px 0; font-size: 18px;">
+                            📱 <strong>WhatsApp:</strong> 0895-4112-39265<br><br>
+                            📧 <strong>Email:</strong> ikromwalidaini@email.com<br><br>
+                            🏠 <strong>Lokasi:</strong> Tegal / Slawi, Jawa Tengah<br><br>
+                            💬 <strong>Media Sosial:</strong> @ikromwalidaini
+                        </p>
+                        <p style="margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.2);">
+                            <strong>Jam Kerja:</strong><br>
+                            Senin - Minggu: 08.00 - 22.00 WIB<br>
+                            <em>Siap melayani kapan saja! 💪</em>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="glass">
+        <div class="footer-links">
+            <a href="#">Kebijakan Privasi</a>
+            <a href="#">Syarat & Ketentuan</a>
+            <a href="#kontak">Hubungi Kami</a>
+            <a href="#beranda">Kembali ke Atas</a>
+        </div>
+        <div class="copyright">
+            © 2026 Ikrom Walidaini — Jasa Pembuatan Website. Semua Hak Dilindungi.<br>
+            ✅ Dikerjakan sendiri • Jujur & Amanah • Revisi Sampel Puas
+        </div>
+    </footer>
+</body>
+</html>
